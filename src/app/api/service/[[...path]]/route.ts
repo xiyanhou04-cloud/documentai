@@ -1,9 +1,11 @@
 import { checkOrigin, connection } from "@/lib/server";
- 
+
 export const runtime = "nodejs";
 export const maxDuration = 180;
-const allowed = /^documents(?:\/[a-f0-9-]{36}(?:\/index)?)?|search/;
- 
+// const allowed = /^documents(?:\/[a-f0-9-]{36}(?:\/index)?)?$|^search$/;
+const allowed =
+  /^documents(?:\/[a-f0-9-]{36}(?:\/index)?)?$|^(?:search|web-search)$/;
+
 async function handle(
   request: Request,
   context: { params: Promise<{ path?: string[] }> },
@@ -17,7 +19,8 @@ async function handle(
     const headers = new Headers(service.headers);
     const contentType = request.headers.get("content-type");
     if (contentType) headers.set("Content-Type", contentType);
-    const body = request.method === "GET" ? undefined : await request.arrayBuffer();
+    const body =
+      request.method === "GET" ? undefined : await request.arrayBuffer();
     if (body && body.byteLength > 6 * 1024 * 1024) {
       return Response.json({ detail: "Request too large." }, { status: 413 });
     }
@@ -31,7 +34,8 @@ async function handle(
     return new Response(response.body, {
       status: response.status,
       headers: {
-        "Content-Type": response.headers.get("content-type") || "application/json",
+        "Content-Type":
+          response.headers.get("content-type") || "application/json",
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
         "Content-Security-Policy": "sandbox",

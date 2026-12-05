@@ -11,3 +11,5 @@ ag-ui-adk==0.7.0
 litellm==1.100.1
 aiosqlite==0.22.1
 sqlalchemy[asyncio]==2.0.52
+mcp==2.2.0
+httpx==0.28.1

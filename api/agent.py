@@ -13,14 +13,14 @@ from google.genai import types
 from .config import DATA, MODEL
 from .documents import principal
 from .retrieval import selected_chunks
-from . import retrieval
+from . import hybrid
 
 
 async def retrieve_documents(question: str, tool_context: ToolContext) -> dict:
     """Retrieve passages from the user's selected owned PDFs for a question."""
     state = tool_context.state
     hits = await asyncio.to_thread(
-        retrieval.search,
+        hybrid.search,
         tool_context.user_id,
         state["document_ids"],
         question,

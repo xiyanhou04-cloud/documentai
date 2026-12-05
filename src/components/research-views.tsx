@@ -1,25 +1,29 @@
 "use client";
 import { useState, type ReactNode } from "react";
- 
-export default function ResearchViews({ search, answer, controls }: {
+
+export default function ResearchViews({ search, answer, web, controls }: {
   search: ReactNode;
   answer: ReactNode;
+  web: ReactNode;
   controls?: ReactNode;
 }) {
-  const [showAnswer, setShowAnswer] = useState(false);
+  const [view, setView] = useState<"search" | "answer" | "web">("search");
   return (
         <>
           <div className="controls">
             <div className="switch" role="group" aria-label="Research view">
-              <button type="button" aria-pressed={!showAnswer}
-                onClick={() => setShowAnswer(false)}>Search passages</button>
-              <button type="button" aria-pressed={showAnswer}
-                onClick={() => setShowAnswer(true)}>Ask the agent</button>
+              <button type="button" aria-pressed={view === "search"}
+                onClick={() => setView("search")}>Search passages</button>
+              <button type="button" aria-pressed={view === "answer"}
+                onClick={() => setView("answer")}>Ask the agent</button>
+              <button type="button" aria-pressed={view === "web"}
+                onClick={() => setView("web")}>MCP web search</button>
             </div>
-            {controls}
+            {view !== "web" && controls}
           </div>
-          <div hidden={showAnswer}>{search}</div>
-          <div hidden={!showAnswer}>{answer}</div>
+          <div hidden={view !== "search"}>{search}</div>
+          <div hidden={view !== "answer"}>{answer}</div>
+          <div hidden={view !== "web"}>{web}</div>
         </>
   );
 }

@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 from .documents import principal
 from .retrieval import index_document
-from . import retrieval
+from .hybrid import search as retrieve
  
 router = APIRouter()
  
@@ -21,4 +21,4 @@ def index(document_id: str, owner: str = Depends(principal)):
  
 @router.post("/search")
 def search(data: SearchRequest, owner: str = Depends(principal)):
-        return retrieval.search(owner, data.document_ids, data.question, data.mode)
+        return retrieve(owner, data.document_ids, data.question, data.mode)
