@@ -6,3 +6,13 @@ node_modules/
 __pycache__/
 *.pyc
 *.tsbuildinfo
+
+# AI agent instruction docs (kept locally, not committed)
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
+.claude/settings.local.json
